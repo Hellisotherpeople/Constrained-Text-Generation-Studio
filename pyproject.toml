@@ -3,7 +3,7 @@ name = "constrained-text-generation-studio"
 version = "2.0.0"
 description = "An AI writing assistant for constrained text generation using large language models"
 requires-python = ">=3.10"
-license = {text = "MIT"}
+license = {text = "LicenseRef-MITNC-1.0"}
 dependencies = [
     "dearpygui>=1.11",
     "numpy>=1.24",
