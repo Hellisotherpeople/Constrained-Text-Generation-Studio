@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use Constrained Text Generation Studio in your research, please cite the paper below."
+title: "Most Language Models Can Be Poets Too: An AI Writing Assistant and Constrained Text Generation Studio"
+type: software
+authors:
+  - family-names: "Roush"
+    given-names: "Allen"
+  - family-names: "Basu"
+    given-names: "Sanjay"
+  - family-names: "Moorthy"
+    given-names: "Akshay"
+  - family-names: "Dubovoy"
+    given-names: "Dmitry"
+repository-code: "https://github.com/Hellisotherpeople/Constrained-Text-Generation-Studio"
+license: "LicenseRef-MITNC-1.0"
+preferred-citation:
+  type: conference-paper
+  title: "Most Language Models Can Be Poets Too: An AI Writing Assistant and Constrained Text Generation Studio"
+  authors:
+    - family-names: "Roush"
+      given-names: "Allen"
+    - family-names: "Basu"
+      given-names: "Sanjay"
+    - family-names: "Moorthy"
+      given-names: "Akshay"
+    - family-names: "Dubovoy"
+      given-names: "Dmitry"
+  collection-title: "Proceedings of the 2nd Workshop on When Creative AI Meets Conversational AI (COLING 2022)"
+  year: 2022
+  url: "https://aclanthology.org/2022.cai-1.2"
