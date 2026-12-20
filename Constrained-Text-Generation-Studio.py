@@ -9,6 +9,7 @@ when constraints are enabled.
 # ============================================================================
 # Imports
 # ============================================================================
+import argparse
 import os
 import random
 import threading
@@ -1135,8 +1136,19 @@ def build_all_constraints(tab_bar_tag):
 # Application Entry Point
 # ============================================================================
 
-def main():
+def main(argv=None):
     global fasttext_model
+
+    parser = argparse.ArgumentParser(
+        prog="ctgs",
+        description="Constrained Text Generation Studio (CTGS) — AI writing assistant for constrained LLM generation.",
+    )
+    parser.add_argument(
+        "--model",
+        default="EleutherAI/pythia-1b",
+        help="Default HuggingFace causal LM to load on startup (default: %(default)s)",
+    )
+    args = parser.parse_args(argv)
 
     # Load FastText model for semantic matching
     try:
@@ -1150,9 +1162,13 @@ def main():
     dpg.create_context()
     dpg.configure_app(docking=False, docking_space=False)
 
-    monitor = get_monitors()[0]
-    screen_width = monitor.width
-    screen_height = monitor.height
+    try:
+        monitor = get_monitors()[0]
+        screen_width = monitor.width
+        screen_height = monitor.height
+    except Exception:
+        screen_width = 1600
+        screen_height = 900
 
     dpg.create_viewport(title="CTGS - Constrained Text Generation Studio",
                         width=screen_width, height=screen_height)
@@ -1402,7 +1418,7 @@ def main():
     dpg.show_viewport()
 
     # Load default model in background
-    load_model_callback(model_name_override="EleutherAI/pythia-1b")
+    load_model_callback(model_name_override=args.model)
 
     dpg.start_dearpygui()
     dpg.destroy_context()

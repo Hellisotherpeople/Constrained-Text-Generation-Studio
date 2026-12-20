@@ -101,13 +101,27 @@ Text transforms are applied to tokens **before** constraint filtering. They incr
 - Python 3.10+
 - CUDA-capable GPU recommended (CPU works but is slower)
 
-### Setup (uv - recommended)
+### Quick Run with `uvx` (zero install)
+
+```bash
+uvx --from git+https://github.com/Hellisotherpeople/Constrained-Text-Generation-Studio ctgs
+```
+
+Pass `--model` to choose a smaller or custom startup model (for example `distilgpt2` or `EleutherAI/pythia-160m`):
+
+```bash
+uvx --from git+https://github.com/Hellisotherpeople/Constrained-Text-Generation-Studio ctgs --model distilgpt2
+```
+
+### Setup (uv - local clone)
 
 ```bash
 git clone https://github.com/Hellisotherpeople/Constrained-Text-Generation-Studio.git
 cd Constrained-Text-Generation-Studio
 uv sync
-uv run python Constrained-Text-Generation-Studio.py
+uv run ctgs
+# Run headless smoke tests:
+uv run pytest
 ```
 
 ### Setup (pip)

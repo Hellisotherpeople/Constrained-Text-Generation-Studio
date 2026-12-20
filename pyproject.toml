@@ -1,9 +1,15 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
 [project]
 name = "constrained-text-generation-studio"
 version = "2.0.0"
 description = "An AI writing assistant for constrained text generation using large language models"
+readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "LicenseRef-MITNC-1.0"}
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 dependencies = [
     "dearpygui>=1.11",
     "numpy>=1.24",
@@ -18,7 +24,23 @@ dependencies = [
     "pyphonetics>=0.5.1",
     "python-Levenshtein>=0.25",
     "screeninfo>=0.8",
+    "setuptools<82",
 ]
 
-[tool.uv]
-dev-dependencies = []
+[project.scripts]
+ctgs = "ctgs:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.hatch.build.targets.wheel]
+only-include = [
+    "ctgs.py",
+    "Constrained-Text-Generation-Studio.py",
+    "OpenSans-VariableFont_wdth,wght.ttf",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
